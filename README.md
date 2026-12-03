@@ -65,6 +65,21 @@ node bin/gateway.js --agent qwen --port 4300
 | `POST /api/model` | `POST /api/session/model` | 切换模型 |
 | `GET /api/stream` | `GET /api/session/stream` | SSE 事件流 |
 | — | `GET /api/sessions` | 会话列表 |
+| — | `GET /api/capabilities` | 适配器能力（页面据此隐藏不支持的控件） |
+
+## 能力自适应
+
+页面启动时读一次 `/api/capabilities`，适配器没声明的能力就不显示对应控件：
+
+| 能力 | 界面表现 |
+|---|---|
+| `models: false` | 藏掉模型胶囊 |
+| `stop: false` | 运行中发送键不变停止 |
+| `sessions: 'multi'` | 右上角「＋」（重置）不出现 |
+| `agent.name` | 标题显示当前接的是谁 |
+
+实测三家：Pi / Qwen 是单会话无审批，DSH 是多会话带审批和排队。
+`approvals` / `queue` 目前只是声明——页面还没有对应区域，等接 DSH 那套完整页面时才生效。
 
 ## 写一个适配器
 
@@ -82,6 +97,7 @@ node test-gateway.mjs        # 假适配器：验证网关管线（10 项，不�
 node test-e2e.mjs            # 真实 Pi：发一句话，等回复
 node test-dsh-adapter.mjs    # 真实 DSH：会话 / 消息 / 模型 / 运行状态
 node test-qwen-adapter.mjs   # 真实 Qwen：发一句话，等回复（需要 OPENAI_API_KEY）
+node test-capabilities.mjs   # 三家适配器声明的能力是否如预期
 ```
 
 覆盖：健康检查、会话列表、发送、流式 delta、完成事件、消息读取、分页、模型列表、切模型、停止。

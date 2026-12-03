@@ -124,7 +124,8 @@ function renderTimeline(timeline) {
 
 function syncSendButton() {
   const hasText = el.input.value.trim() !== ''
-  const stopMode = running && !hasText
+  // 适配器不支持 stop 时，运行中也不把发送键变方块
+  const stopMode = running && !hasText && caps.stop === true
   el.send.classList.toggle('stop', stopMode)
   el.send.textContent = stopMode ? '■' : '↑'
   el.send.disabled = running && hasText
@@ -286,7 +287,30 @@ el.modelSheet.addEventListener('click', (event) => {
   if (event.target === el.modelSheet) el.modelSheet.hidden = true
 })
 
+/** 适配器能力：页面不显示的，说明这个 agent 不支持。 */
+let caps = { models: true, stop: true, sessions: 'single', tools: true, approvals: false, queue: false }
+
+async function applyCapabilities() {
+  const info = await fetch('/api/capabilities').then((response) => response.json()).catch(() => null)
+  if (info === null) return
+  caps = { ...caps, ...(info.capabilities ?? {}) }
+
+  // 标题显示 agent 名字，一眼看出现在接的是谁
+  const agentName = info.agent?.name ?? info.agent?.id ?? 'agent'
+  document.title = agentName
+  const titleNode = document.querySelector('.bar .title')
+  if (titleNode !== null) titleNode.textContent = agentName
+
+  // 不支持切模型 → 藏掉模型胶囊
+  if (el.model !== null) el.model.hidden = caps.models !== true
+
+  // 不支持停止 → 运行中也只显示发送键（不会变成停止）
+  // 支持「新建/重置」才显示右上角按钮：多会话 agent 暂不提供新建
+  if (el.new !== null) el.new.hidden = caps.sessions !== 'single'
+}
+
 const state = await fetch('/api/state').then((response) => response.json()).catch(() => null)
+await applyCapabilities()
 if (state?.model) el.model.textContent = state.model
 syncSendButton()
 connect()
