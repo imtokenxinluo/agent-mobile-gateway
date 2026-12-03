@@ -4,3 +4,4 @@ node_modules/
 .DS_Store
 start-gateway.bat
 start-relay-client.bat
+start-gateway*.bat
