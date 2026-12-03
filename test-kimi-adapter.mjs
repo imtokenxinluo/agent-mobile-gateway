@@ -10,7 +10,7 @@ import { createKimiAdapter } from './lib/adapters/kimi.js'
 
 const PORT = 4315
 const adapter = createKimiAdapter({ cwd: 'D:/tool/claude_code', model: 'deepseek/deepseek-v4-pro' })
-const server = createGateway({ adapter })
+const server = createGateway({ adapter, insecure: true })
 await new Promise((resolve) => server.listen(PORT, '127.0.0.1', resolve))
 
 const base = `http://127.0.0.1:${PORT}`

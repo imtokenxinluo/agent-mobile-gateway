@@ -10,7 +10,7 @@ import { createDshAdapter } from './lib/adapters/dsh.js'
 
 const PORT = 4313
 const adapter = createDshAdapter({ baseUrl: 'http://127.0.0.1:3080', name: 'gateway-test' })
-const server = createGateway({ adapter })
+const server = createGateway({ adapter, insecure: true })
 await new Promise((resolve) => server.listen(PORT, '127.0.0.1', resolve))
 
 const base = `http://127.0.0.1:${PORT}`

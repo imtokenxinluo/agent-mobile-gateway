@@ -86,7 +86,7 @@ function createMockAdapter() {
 }
 
 const adapter = createMockAdapter()
-const server = createGateway({ adapter })
+const server = createGateway({ adapter, insecure: true })
 await new Promise((resolve) => server.listen(4319, '127.0.0.1', resolve))
 
 const base = 'http://127.0.0.1:4319'

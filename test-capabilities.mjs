@@ -23,7 +23,7 @@ const check = (name, ok, detail = '') => {
 let port = 4321
 for (const [label, factory] of cases) {
   const adapter = factory()
-  const server = createGateway({ adapter })
+  const server = createGateway({ adapter, insecure: true })
   await new Promise((resolve) => server.listen(port, '127.0.0.1', resolve))
   try {
     const info = await (await fetch(`http://127.0.0.1:${port}/api/capabilities`)).json()

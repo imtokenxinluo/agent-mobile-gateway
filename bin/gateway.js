@@ -2,9 +2,9 @@
 /**
  * agent-mobile-gateway —— 一套手机页面，接不同 coding agent。
  *
- *   agent-mobile-gateway --agent pi --port 4300 [--host 127.0.0.1] [--cwd .]
+ *   agent-mobile-gateway --agent pi --port 4300 [--host 0.0.0.0] [--cwd .] [--token 自定义]
  *
- * 目前内置适配器：pi
+ * 启动后会打印一条带令牌的地址；手机用那条地址打开，令牌会写进 cookie。
  * 加新 agent：在 lib/adapters/ 下写一个文件，实现 lib/adapters/README.md 的接口，
  * 然后在下面 ADAPTERS 里注册。
  */
@@ -51,13 +51,18 @@ if (factory === undefined) {
 }
 
 const adapter = factory({ cwd })
-const server = createGateway({ adapter })
+const server = createGateway({ adapter, token: args.token })
+const token = server.gatewayToken
 
 server.listen(port, host, () => {
-  console.log(`agent-mobile-gateway 已启动`)
+  const shown = host === '0.0.0.0' ? '本机IP' : host
+  console.log('agent-mobile-gateway 已启动')
   console.log(`  agent : ${adapter.name ?? agentId}（${adapter.capabilities?.sessions ?? 'single'} 会话）`)
-  console.log(`  地址  : http://${host === '0.0.0.0' ? '本机IP' : host}:${port}/m`)
+  console.log(`  地址  : http://${shown}:${port}/m?k=${token}`)
   console.log(`  工作区: ${cwd}`)
+  console.log('')
+  console.log(`  访问令牌: ${token}`)
+  console.log('  （没带令牌的请求一律 401；手机打开一次即可，之后靠 cookie）')
 })
 
 process.on('SIGINT', () => {
