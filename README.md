@@ -20,6 +20,7 @@
 | 适配器：Pi | ✅ 已跑通真实对话（`test-e2e.mjs`） |
 | 适配器：DSH | ✅ 已跑通读写（`test-dsh-adapter.mjs`，57 个会话/6 个模型） |
 | 适配器：Qwen Code | ✅ 已跑通真实对话（`test-qwen-adapter.mjs`） |
+| 适配器：Kimi Code | ✅ 已跑通真实对话（`test-kimi-adapter.mjs`） |
 | 手机页面 | ✅ 复用 pi-mobile-chat 的页面 |
 | 自动化测试 | ✅ `node test-gateway.mjs` 覆盖 10 项 |
 
@@ -37,6 +38,9 @@ node bin/gateway.js --agent dsh --port 4300
 # Qwen Code（OpenAI 兼容端点；默认指向 DeepSeek）
 $env:OPENAI_API_KEY="sk-..."
 node bin/gateway.js --agent qwen --port 4300
+
+# Kimi Code（读它自己的 ~/.kimi-code/config.toml，本适配器不碰 key）
+node bin/gateway.js --agent kimi --port 4300
 ```
 
 然后手机浏览器打开 `http://电脑IP:4300/m`。
@@ -66,6 +70,20 @@ node bin/gateway.js --agent qwen --port 4300
 | `GET /api/stream` | `GET /api/session/stream` | SSE 事件流 |
 | — | `GET /api/sessions` | 会话列表 |
 | — | `GET /api/capabilities` | 适配器能力（页面据此隐藏不支持的控件） |
+
+## 法律边界
+
+本仓库**只调用你本机已安装的 agent CLI**，不包含、不代理、不分发任何厂商的账号或额度。
+
+| 项 | 说明 |
+|---|---|
+| Kimi Code | `@moonshot-ai/kimi-code` 是 MIT 许可证；适配器只调它的命令行 |
+| Qwen Code | 同上，适配器通过 OpenAI 兼容端点调用 |
+| Pi | 调它的 `--mode rpc` |
+| DSH | 走官方移动 API |
+
+**不要**把网关配上别人的账号对外提供服务——那属于账号共享/转售，会违反各家的服务条款，
+也可能触及经营许可问题（尤其是收费时）。
 
 ## 能力自适应
 
@@ -97,7 +115,8 @@ node test-gateway.mjs        # 假适配器：验证网关管线（10 项，不�
 node test-e2e.mjs            # 真实 Pi：发一句话，等回复
 node test-dsh-adapter.mjs    # 真实 DSH：会话 / 消息 / 模型 / 运行状态
 node test-qwen-adapter.mjs   # 真实 Qwen：发一句话，等回复（需要 OPENAI_API_KEY）
-node test-capabilities.mjs   # 三家适配器声明的能力是否如预期
+node test-kimi-adapter.mjs   # 真实 Kimi：发一句话，等回复
+node test-capabilities.mjs   # 各家适配器声明的能力是否如预期
 ```
 
 覆盖：健康检查、会话列表、发送、流式 delta、完成事件、消息读取、分页、模型列表、切模型、停止。

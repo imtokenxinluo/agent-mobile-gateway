@@ -12,11 +12,13 @@ import { createGateway } from '../lib/gateway.js'
 import { createPiAdapter } from '../lib/adapters/pi.js'
 import { createDshAdapter } from '../lib/adapters/dsh.js'
 import { createQwenAdapter } from '../lib/adapters/qwen.js'
+import { createKimiAdapter } from '../lib/adapters/kimi.js'
 
 const ADAPTERS = {
   pi: createPiAdapter,
   dsh: createDshAdapter,
   qwen: createQwenAdapter,
+  kimi: createKimiAdapter,
 }
 
 function parseArgs(argv) {
