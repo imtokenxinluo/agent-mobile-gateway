@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f8fa">
+<title>DSH 手机版</title>
+<link rel="stylesheet" href="/v2/style.css">
+<link rel="manifest" href="/m/manifest.json">
+<link rel="apple-touch-icon" href="/m/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="DSH">
+</head>
+<body>
+  <header class="bar">
+    <button class="icon" id="back" hidden aria-label="返回">‹</button>
+    <div class="title" id="title">DSH</div>
+    <button class="chip" id="arch" hidden>归档</button>
+    <button class="icon" id="new-session" aria-label="新建会话">＋</button>
+    <button class="icon" id="sound" aria-label="提示音">🔔</button>
+  </header>
+
+  <main id="view-list" class="view">
+    <div class="conn" id="conn" hidden>连接中断，正在重试…</div>
+    <div class="wxhint" id="wxhint" hidden>微信内打开：点右上角「···」→「在浏览器打开」，体验更好。</div>
+    <div class="searchbar"><input id="search" class="search" type="search" placeholder="搜索会话" autocomplete="off" /></div>
+    <div class="hint" id="list-hint">加载中…</div>
+    <ul id="sessions"></ul>
+    <div id="icp" class="icp"><a href="https://beian.miit.gov.cn" target="_blank" rel="noopener">蜀ICP备2026076137号</a></div>
+  </main>
+
+  <main id="view-chat" class="view" hidden>
+    <button id="to-bottom" type="button" class="to-bottom" hidden aria-label="回到最新">↓</button>
+    <div id="messages" class="messages"></div>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden><img id="lightbox-img" alt="" /></div>
+
+  <div id="approval" class="approval" hidden>
+    <div class="ap-head">
+      <span class="ap-title">需要你确认</span>
+      <span class="ap-tool" id="ap-tool"></span>
+    </div>
+    <div class="ap-body" id="ap-body"></div>
+    <div class="ap-actions">
+      <button id="ap-deny" type="button" class="ap-deny">拒绝</button>
+      <button id="ap-allow" type="button" class="ap-allow">允许一次</button>
+    </div>
+  </div>
+
+  <div id="question" class="question" hidden>
+    <div class="q-head" id="q-head"></div>
+    <div id="q-body" class="q-body"></div>
+    <div class="q-actions">
+      <button type="button" id="q-submit">提交</button>
+      <button type="button" id="q-dismiss" class="q-ghost">稍后</button>
+    </div>
+  </div>
+
+  <div id="queue" class="queue" hidden></div>
+
+  <div id="runbar" class="runbar" hidden>
+    <span class="pulse"></span>
+    <span>深度求索中 · 用时 <b id="runtime">0 秒</b></span>
+  </div>
+
+  <form id="composer" class="composer" hidden>
+    <div id="suggest" class="suggest" hidden></div>
+    <div class="composer-card">
+      <div id="attach-strip" class="attach-strip" hidden></div>
+      <textarea id="input" rows="1" placeholder="描述你要构建的内容，/ 指令" enterkeyhint="send"></textarea>
+      <div class="composer-row">
+        <button type="button" id="attach" class="attach-btn" aria-label="添加图片">+</button>
+        <div class="chips" id="chips">
+          <button type="button" id="tpl-chip" class="model-chip">模板</button>
+          <button type="button" id="perm-chip" class="model-chip">权限</button>
+          <button type="button" id="model-chip" class="model-chip">模型</button>
+        </div>
+        <button id="send" type="submit" aria-label="发送">↑</button>
+      </div>
+    </div>
+
+  </form>
+
+  <input id="file-input" type="file" accept="image/*" hidden>
+
+  <div id="send-mode" class="sheet" hidden>
+    <div class="card">
+      <h2>这一轮还在运行</h2>
+      <p id="send-mode-text"></p>
+      <div class="send-mode-actions">
+        <button type="button" id="send-queue">排队发送</button>
+        <button type="button" id="send-steer" class="primary">打断并发送</button>
+        <button type="button" id="send-cancel" class="ghost">取消</button>
+      </div>
+    </div>
+  </div>
+  <div id="msg-sheet" class="sheet" hidden>
+    <div class="card msg-card">
+      <div class="msg-preview" id="msg-preview"></div>
+      <div class="send-mode-actions">
+        <button type="button" id="msg-copy">复制</button>
+        <button type="button" id="msg-share" class="primary">分享</button>
+        <button type="button" id="msg-cancel" class="ghost">取消</button>
+      </div>
+    </div>
+  </div>
+  <div id="tpl-sheet" class="sheet" hidden>
+    <div class="card model-card">
+      <div class="model-head">
+        <h2>常用任务</h2>
+        <button type="button" id="tpl-close" class="model-close" aria-label="关闭">×</button>
+      </div>
+      <div id="tpl-list" class="model-list"></div>
+      <div class="tpl-add">
+        <input id="tpl-input" type="text" placeholder="新增一条，如：看看今天的持仓">
+        <button type="button" id="tpl-add">添加</button>
+      </div>
+    </div>
+  </div>
+  <div id="queue-edit" class="sheet" hidden>
+    <div class="card">
+      <h2>修改排队消息</h2>
+      <textarea id="queue-edit-text" rows="4"></textarea>
+      <div class="send-mode-actions">
+        <button type="button" id="queue-save" class="primary">保存</button>
+        <button type="button" id="queue-cancel" class="ghost">取消</button>
+      </div>
+    </div>
+  </div>
+  <div id="rename-sheet" class="sheet" hidden>
+    <div class="card">
+      <h2>重命名会话</h2>
+      <input id="rename-input" class="search" type="text" placeholder="会话名称" autocomplete="off" />
+      <div class="send-mode-actions">
+        <button type="button" id="rename-save" class="primary">保存</button>
+        <button type="button" id="rename-cancel" class="ghost">取消</button>
+      </div>
+    </div>
+  </div>
+  <div id="perm-sheet" class="sheet" hidden>
+    <div class="card model-card">
+      <div class="model-head">
+        <h2 id="perm-title">权限模式</h2>
+        <button type="button" id="perm-close" class="model-close" aria-label="关闭">×</button>
+      </div>
+      <div id="perm-list" class="model-list"></div>
+    </div>
+  </div>
+  <div id="model-sheet" class="sheet" hidden>
+    <div class="card model-card">
+      <div class="model-head">
+        <h2 id="model-title">选择模型</h2>
+        <button type="button" id="model-close" class="model-close" aria-label="关闭">×</button>
+      </div>
+      <div id="model-list" class="model-list">加载中…</div>
+    </div>
+  </div>
+
+  <div id="pair" class="sheet" hidden>
+    <div class="card">
+      <h2 id="pair-title">需要扫码打开</h2>
+      <p id="pair-text">请在电脑上点手机图标，用手机扫描二维码进入。</p>
+      <p class="err" id="pair-err"></p>
+    </div>
+  </div>
+
+  <script src="/v2/app.js"></script>
+</body>
+</html>
