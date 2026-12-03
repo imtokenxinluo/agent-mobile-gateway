@@ -1,0 +1,26 @@
+{
+  "name": "agent-mobile-gateway",
+  "version": "0.1.0",
+  "description": "一套手机页面接不同 coding agent：网关 + 可插拔适配器（当前内置 Pi）",
+  "type": "module",
+  "bin": {
+    "agent-mobile-gateway": "bin/gateway.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "web",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "coding-agent",
+    "mobile",
+    "gateway",
+    "adapter",
+    "pi"
+  ],
+  "license": "MIT"
+}
