@@ -19,6 +19,7 @@
 | 网关 | ✅ 可用（含两套接口） |
 | 适配器：Pi | ✅ 已跑通真实对话（`test-e2e.mjs`） |
 | 适配器：DSH | ✅ 已跑通读写（`test-dsh-adapter.mjs`，57 个会话/6 个模型） |
+| 适配器：Qwen Code | ✅ 已跑通真实对话（`test-qwen-adapter.mjs`） |
 | 手机页面 | ✅ 复用 pi-mobile-chat 的页面 |
 | 自动化测试 | ✅ `node test-gateway.mjs` 覆盖 10 项 |
 
@@ -32,6 +33,10 @@ node bin/gateway.js --agent pi --port 4300 --cwd D:/your/project
 
 # 本机 DSH（需要 DSH 正在跑，默认 127.0.0.1:3080）
 node bin/gateway.js --agent dsh --port 4300
+
+# Qwen Code（OpenAI 兼容端点；默认指向 DeepSeek）
+$env:OPENAI_API_KEY="sk-..."
+node bin/gateway.js --agent qwen --port 4300
 ```
 
 然后手机浏览器打开 `http://电脑IP:4300/m`。
@@ -76,6 +81,7 @@ node bin/gateway.js --agent dsh --port 4300
 node test-gateway.mjs        # 假适配器：验证网关管线（10 项，不依赖任何 agent）
 node test-e2e.mjs            # 真实 Pi：发一句话，等回复
 node test-dsh-adapter.mjs    # 真实 DSH：会话 / 消息 / 模型 / 运行状态
+node test-qwen-adapter.mjs   # 真实 Qwen：发一句话，等回复（需要 OPENAI_API_KEY）
 ```
 
 覆盖：健康检查、会话列表、发送、流式 delta、完成事件、消息读取、分页、模型列表、切模型、停止。
@@ -85,8 +91,7 @@ node test-dsh-adapter.mjs    # 真实 DSH：会话 / 消息 / 模型 / 运行状
 
 ## 后续
 
-1. 第二个真实 agent（Qwen / Kimi）
-2. 接 `dsh-mobile-relay` 做外网访问
+1. 接 `dsh-mobile-relay` 做外网访问
 3. 页面按 `capabilities` 隐藏不支持的区域（Pi 没有审批/排队）
 
 ## 已知问题（2026-12-03）
