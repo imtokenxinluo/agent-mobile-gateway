@@ -1,12 +1,13 @@
 {
   "name": "agent-mobile-gateway",
-  "version": "0.1.0",
-  "description": "一套手机页面接不同 coding agent：网关 + 可插拔适配器（当前内置 Pi）",
+  "version": "0.2.0",
+  "description": "一套手机页面接不同 coding agent：网关 + 可插拔适配器（DSH / Pi / Qwen / Kimi）",
   "type": "module",
   "bin": {
     "agent-mobile-gateway": "bin/gateway.js"
   },
   "files": [
+    "CHANGELOG.md",
     "bin",
     "lib",
     "web",
@@ -20,7 +21,18 @@
     "mobile",
     "gateway",
     "adapter",
-    "pi"
+    "dsh",
+    "pi",
+    "qwen",
+    "kimi"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imtokenxinluo/agent-mobile-gateway.git"
+  },
+  "homepage": "https://github.com/imtokenxinluo/agent-mobile-gateway#readme",
+  "bugs": {
+    "url": "https://github.com/imtokenxinluo/agent-mobile-gateway/issues"
+  }
 }
