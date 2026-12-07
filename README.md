@@ -12,6 +12,14 @@
 适配器（每个 agent 一个文件）
 ```
 
+## 界面
+
+| 会话列表 | 对话 | 指令 |
+|---|---|---|
+| ![会话列表](docs/images/sessions.png) | ![对话](docs/images/chat.png) | ![指令](docs/images/commands.png) |
+
+> 截图用 `--agent demo` 的假数据生成，不含任何真实会话。
+
 ## 现阶段
 
 | 项 | 状态 |
